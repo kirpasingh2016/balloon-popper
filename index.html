@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body{
+background-color: rgb(125, 49, 238);
+text-align: center;
+margin-top: 50px;
+}
+button{
+    padding: 10px 20px;
+    background-color: rgb(219, 131, 225);
+    color: white;
+    font-weight: 900;
+    border-radius: 10px;
+}
+button:hover{
+    background-color: rgb(229, 80, 80);
+}
+#balloon {
+    font-size: 50px;
+    padding: 20px;
+}
+#reset{
+    display: none;
+}
+    
+    </style>
+
+</head>
+<body>
+    <button id="IncreaseSize" onclick="increase()">Make balloon bigger</button>
+    <div id="balloon">🎈</div>
+    <button id="reset" onclick="reset()">Reset</button>
+
+    <script>
+        let balloon = document.getElementById("balloon")
+        let increaseBtn = document.getElementById("IncreaseSize")
+        let resetBtn = document.getElementById("reset")
+
+        let size =50
+        let maxSize = 250 
+
+        function increase(){
+            if (size <= maxSize) {
+                size+=10
+                balloon.style.fontSize=size +"px"
+
+            } else {
+                balloon.innerText="💥"
+                increaseBtn.disabled= true
+                increaseBtn.innerText="Oops, It burst!"
+                resetBtn.style.display="inline-block"
+
+            }
+        }
+        function reset() {
+            size = 50;
+            balloon.style.fontSize=size +"px"
+            balloon.innerText="🎈"
+             increaseBtn.disabled= false
+             increaseBtn.innerText="Make balloon bigger"
+             resetBtn.style.display="none"
+
+        }
+            
+       
+    </script>
+</body>
+</html>
